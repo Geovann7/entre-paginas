@@ -1,0 +1,426 @@
+body.login-page {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    background-size: cover;     
+    background-position: center; 
+    background-repeat: no-repeat; 
+    display: flex;
+    flex-direction: column;
+}
+
+
+  body {
+      padding-top: 100px;
+  }
+
+
+.cart-modal .cart-overlay {
+    z-index: 1040;
+  }
+  .cart-modal .cart-content {
+    z-index: 1050;
+  }
+
+  .topbar {
+      background: lightslategray;
+      color: #fff;
+      padding: 4px 16px;  
+      font-size: 0.9em;   
+      text-align: left; 
+  }
+
+  .navbar {
+      margin-bottom: 0;
+      border-radius: 0;
+      background-color: transparent;
+      padding: 10px 10px;
+  }
+
+  .navbar-brand img {
+      width: 80px;
+      height: auto;
+  }
+
+  /* Campo de pesquisa */
+.search-container {
+  position: relative;
+  width: 50%;
+  max-width: 500px;
+  margin: 0 auto 30px auto;
+}
+
+.search-container input {
+  width: 100%;
+  border-radius: 25px;
+  border: 2px solid #ccc;
+  padding: 10px 45px 10px 20px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+}
+
+.search-container input:focus {
+  border-color: #6c63ff;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(108, 99, 255, 0.3);
+  outline: none;
+}
+
+.search-container i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: gray;
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.genre-item {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.genre-item:hover {
+    background-color: rgba(183,65,14);
+    color: white;
+}
+
+/* Card de Login */
+
+.login-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.login-card img {
+    width: 80px;
+    height: auto;
+    margin: 0 auto 20px auto;
+    display: block;
+}
+
+
+/* Cards de livros */
+#booksContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.book-card-wrapper {
+  flex: 1 1 220px;
+  max-width: 250px;
+}
+
+.book-card {
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.book-card:hover {
+  transform: scale(1.05);
+}
+
+.book-card img {
+  height: 250px;
+  object-fit: cover;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.purchase-section {
+  margin-top: 10px;
+}
+
+.book-price {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #2b2b2b;
+  margin-bottom: 8px;
+}
+
+.btn-cart {
+  background-color: rgba(201,98,55);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-cart:hover {
+  background-color: rgba(133,57,25);
+  transform: scale(1.05);
+}
+
+/* ===== Botões ===== */
+#checkout-btn {
+  background-color: #28a745;
+  border: none;
+  color: white;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+#checkout-btn:hover {
+  background-color: #218838;
+}
+
+#logout-btn {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+#logout-btn:hover {
+  background-color: #dc3545;
+  color: white;
+}
+
+
+/* Footer */
+.footer {
+    background: rgba(208,167,138);
+    color: black; 
+    text-align: center;
+    padding: 2rem 1rem; 
+    width: 100%;
+    box-sizing: border-box;
+    position: relative; 
+}
+
+
+.footer .social {
+    margin-bottom: 1rem;
+}
+
+.footer .social a {
+    display: inline-block;
+    margin: 0 0.5rem;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+    background: rgba(170,133,107); 
+    color: white;
+    font-size: 1.1rem;
+    transition: 0.3s ease, color 0.2s ease;
+}
+
+.footer .social a:hover {
+    background: white;
+    color: black;
+}
+
+/* Texto do footer */
+.footer p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+
+/* ======== Informações do livro ======== */
+.book-info,
+.book-extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: darkgrey;
+}
+
+.book-info .divider,
+.book-extra .divider {
+  color: darkgrey;
+  margin: 0 6px;
+}
+
+.book-info span,
+.book-extra span {
+  white-space: nowrap;
+}
+
+/* --- Modal do carrinho --- */
+.cart-modal { position: fixed; inset: 0; display: none; z-index: 2000; }
+.cart-modal[aria-hidden="false"] { display: block; }
+.cart-modal .cart-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 2001;
+}
+.cart-modal .cart-panel {
+  position: fixed;
+  right: 20px;
+  top: 10%;
+  width: 360px;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 2002;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.cart-panel-body { background: #fff; border-radius: 12px; }
+
+/* contador do carrinho (badge) */
+#cart-count { font-size: .75rem; padding: 4px 6px; }
+
+/* itens do carrinho */
+.cart-item { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid #eee; }
+.cart-item img { width:48px; height:64px; object-fit:cover; border-radius:6px; }
+.cart-item .info { flex:1; font-size: .95rem; }
+.cart-item .actions { display:flex; align-items:center; gap:8px; }
+
+/* evita body sem scroll quando modal fechado */
+html, body { overflow-x: hidden; }
+
+.avaliacao-resumo {
+    border-top: 1px solid #eee;
+    padding-top: 8px;
+    margin-top: 8px;
+}
+
+.avaliacao-resumo .text-warning {
+    font-size: 1.1em;
+    margin-bottom: 4px;
+}
+
+.comentario-preview {
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.comentario-preview small {
+    line-height: 1.3;
+}
+
+/* Fundo bonito */
+body.finalizar-page {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+
+    background-image: url("../img/capa_livro.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Centralizar o card */
+.finalizar-container {
+    margin-top: 140px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Card estilizado */
+.finalizar-card {
+    width: 420px;
+    background: #ffffffd9;
+    border-radius: 15px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.25);
+    padding: 15px;
+    backdrop-filter: blur(3px);
+}
+
+/* Título */
+.finalizar-card .card-title {
+    text-align: center;
+    font-weight: bold;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+.form-label {
+    font-weight: 600;
+}
+
+/* Inputs */
+.finalizar-card input[type="text"],
+.finalizar-card input[type="number"] {
+    border-radius: 8px;
+    border: 1px solid #bbb;
+    padding: 8px;
+}
+
+/* Botões de pagamento */
+.form-option {
+    width: 100%;
+    background: white;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    padding: 10px;
+    text-align: center;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.form-option:hover {
+    background: #e7e7e7;
+}
+
+/* Quando selecionado */
+.form-option input[type="radio"]:checked + label {
+    background: #d3d3d3;
+}
+
+/* Botão finalizar */
+#finalizar {
+    margin-top: 10px;
+    font-size: 17px;
+    padding: 10px;
+}
+
+/* Mensagem */
+#mensagem {
+    margin-top: 15px;
+    display: block;
+    text-align: center;
+    font-weight: bold;
+    color: #b80000;
+}
+
+#nome_livro {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+}
+#nome_livro:hover {
+    border-color: #6c9cff;
+}
+#nome_livro:focus {
+    outline: none;
+    border-color: #3c70ff;
+    box-shadow: 0 0 5px rgba(60,112,255,0.4);
+}
+

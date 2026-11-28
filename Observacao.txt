@@ -1,0 +1,1 @@
+Além de alterar a senha do arquivo "php/conexão.php", deve-se também alterar as senhas de conexão dos arquivos "php/salvar ebook.php" e "php/salvar pedido.php"

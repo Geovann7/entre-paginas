@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <link rel="stylesheet" href="../style/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f2f2f2;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 80px 10px;
+    }
+
+    .card {
+      width: 85%;
+      max-width: 1000px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Lado esquerdo maior */
+    .col-md-8 {
+      background-color: #fff;
+      padding: 50px;
+    }
+
+    /* Lado direito cinza */
+    .col-md-4 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      min-height: 100%;
+    }
+
+    .card-body {
+      padding: 0;
+    }
+
+    .card-title {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .btn-info {
+      width: 100%;
+      font-size: 16px;
+      padding: 10px 0;
+    }
+
+    footer {
+      background: #f8f9fa;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        width: 95%;
+      }
+
+      .col-md-8,
+      .col-md-4 {
+        width: 100%;
+        padding: 25px;
+      }
+
+      .btn-info {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body style="background-color: rgba(218,165,32);">
+
+  <!-- Navbar fixa + Topbar -->
+  <div class="fixed-top">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm bg-light navbar-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <img src="../img/Entre Pagínas-03.png" alt="Logo" class="rounded-pill">
+        </a>
+        <ul class="navbar-nav mx-50">
+          <li class="nav-item"><a class="nav-link" href="index_red.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobrenos.html">Sobre Nós</a></li>
+        </ul>
+
+    </nav>
+  </div>
+
+  <!-- Conteúdo central -->
+  <div class="main-content">
+    <div class="card">
+      <div class="row g-0">
+        <!-- Lado esquerdo: Formulário de perfil -->
+        <div class="col-md-8">
+          <div class="card-body">
+            <h4 class="card-title">
+              Administrador
+            </h4>
+
+            <form class="row g-3 needs-validation" novalidate>
+              <div class="col-md-12">
+                <label for="first" class="form-label">Nome do Cliente</label>
+                <select class="form-select" id="first" required>
+                  <option value="">Selecione um usuário</option>
+                </select>
+              </div>
+
+              <div class="col-12 d-flex gap-2 mt-2">
+                <button type="button" class="btn btn-secondary btn-sm" id="mostrar">Mostrar</button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnExcluir">Excluir</button>
+                <button type="button" class="btn btn-warning btn-sm" id="btnBloquear">Bloquear</button>
+                <button type="button" class="btn btn-success btn-sm" id="btnDesbloquear">Desbloquear</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnVoltar">Voltar</button>
+              </div>
+            </form>
+            <br>
+            <span id="mnsg"></span>
+          </div>
+        </div>
+
+        <!-- Lado direito: Ações rápidas -->
+        <div class="col-md-4 d-flex flex-column align-items-center justify-content-center">
+          <div class="mb-3">
+            <h6>Bem-vindo, <span id="nomeUsuarioLogado"></span>!</h6>
+          </div>
+        </div>
+        <div class="row g-6">
+          <div class="col-" 8>
+
+            <h5>Usuário:</h5>
+            <table class="table table-striped" id="tabelaUsuarios">
+              <thead>
+                <tr>
+                  <th>Primeiro Nome</th>
+                  <th>Último Nome</th>
+                  <th>E-mail</th>
+                  <th>Endereço</th>
+                  <th>Telefone</th>
+                  <th>CPF</th>
+                  <th>Senha</th>
+                  <th>Maioridade</th>
+                  <th>Tipo</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+
+        <!-- Logo pequena dentro do card -->
+        <!-- <img src="../img/redondo.topo.png" alt="Topo do Card" style="width: 7%;padding:10px;"> -->
+        <div class="card-body">
+          <h4 class="card-title" style="margin-left: 20px;">Perfil <img src="../img/administrador-alternativo.png"
+              alt="Topo do Card" style="width:2%;margin-bottom: 4px;">
+          </h4>
+
+          <form class="row g-3 needs-validation" novalidate>
+            <div class="col-md-4">
+              <label for="firstname" class="form-label">Primeiro Nome</label>
+              <input type="text" class="form-control" id="firstname" required />
+            </div>
+
+            <div class="col-md-4">
+              <label for="lastname" class="form-label">Último Nome</label>
+              <input type="text" class="form-control" id="lastname" required />
+            </div>
+
+            <div class="col-md-4">
+              <label for="emailInput" class="form-label">E-mail</label>
+              <div class="input-group">
+                <span class="input-group-text" id="email-addon">@</span>
+                <input type="email" class="form-control" id="email" aria-describedby="email-addon" required />
+              </div>
+            </div>
+
+            <div class="col-md-3" style="margin-left: 20px;">
+              <label for="endereco" class="form-label">Endereço</label>
+              <input type="text" class="form-control" id="endereco" required />
+            </div>
+
+            <div class="col-md-2">
+              <label for="telefone" class="form-label">Telefone</label>
+              <input type="tel" class="form-control" id="telefone" required />
+            </div>
+
+            <div class="col-md-2">
+              <label for="cpf" class="form-label">CPF</label>
+              <input type="text" class="form-control" id="cpf" required />
+            </div>
+
+
+            <div class="col-md-2">
+              <label for="senha" class="form-label">Senha</label>
+              <input type="password" class="form-control" id="Isenha" required />
+              <button type="button" id="senha" class="btn btn-outline"
+                style="color: blue;text-decoration: underline;font-size: 15px;">Mostrar</button>
+
+            </div>
+
+            <div class="col-md-2">
+              <label for="maior" class="form-label">Maioridade</label>
+              <input type="text" class="form-control" id="maior" required />
+            </div>
+            <div class="col-12" style="margin-left:20px;">
+              <button class="btn btn-primary" type="submit" id="sair">Sair</button>
+              <button type="button" class="btn btn-secondary" id="editar">Editar</button>
+              <button type="button" class="btn btn-secondary" id="cads">Cadastrar</button>
+              <button type="button" class="btn btn-danger" id="deletarAcc">Apagar Conta</button>
+            </div>
+          </form>
+
+
+          <footer class="footer mt-4" style="background-color: rgba(160,160,160)">
+            <p>© 2025 Entre Páginas-Biblioteca</p>
+          </footer>
+
+
+          <!-- Modal de Confirmação de Exclusão -->
+          <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="modalExcluirLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                  <h5 class="modal-title" id="modalExcluirLabel">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Confirmar Exclusão
+                  </h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>  
+                <div class="modal-body">
+                  <div class="alert alert-warning">
+                    <strong>Atenção!</strong> Esta ação não pode ser desfeita.
+                  </div>
+                  <p>Tem certeza que deseja <strong>excluir permanentemente</strong> o usuário:</p>
+                  <div class="card">
+                    <div class="card-body text-center">
+                      <h5 class="text-danger" id="nomeUsuarioExcluir"></h5>
+                      <small class="text-muted" id="emailUsuarioExcluir"></small>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="button" class="btn btn-danger" id="confirmarExclusao">
+                    <i class="bi bi-trash"></i> Sim, Excluir
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal de Confirmação de Bloqueio -->
+          <div class="modal fade" id="modalBloquear" tabindex="-1" aria-labelledby="modalBloquearLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                  <h5 class="modal-title" id="modalBloquearLabel">
+                    <i class="bi bi-lock-fill"></i> Confirmar Bloqueio
+                  </h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="alert alert-info">
+                    <strong>Informação:</strong> O usuário não poderá fazer login enquanto estiver bloqueado.
+                  </div>
+                  <p>Tem certeza que deseja <strong>bloquear</strong> o usuário:</p>
+                  <div class="card">
+                    <div class="card-body text-center">
+                      <h5 class="text-warning" id="nomeUsuarioBloquear"></h5>
+                      <small class="text-muted" id="emailUsuarioBloquear"></small>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="button" class="btn btn-warning" id="confirmarBloqueio">
+                    <i class="bi bi-lock"></i> Sim, Bloquear
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal de Sucesso -->
+          <div class="modal fade" id="modalSucesso" tabindex="-1" aria-labelledby="modalSucessoLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                  <h5 class="modal-title" id="modalSucessoLabel">
+                    <i class="bi bi-check-circle-fill"></i> Sucesso
+                  </h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="text-center">
+                    <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                    <h4 class="mt-3" id="mensagemSucesso">Operação realizada com sucesso!</h4>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-success" data-bs-dismiss="modal">OK</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <script src="../js/index_conta.js"></script>
+          <script>
+            const selectUsuario = document.getElementById("first");
+
+            // Carregar usuários do banco de dados
+            async function carregarUsuarios(preservarSelecao = false) {
+              try {
+                // Salvar seleção atual se solicitado
+                let selecaoAtual = null;
+                if (preservarSelecao && selectUsuario.selectedIndex > 0) {
+                  selecaoAtual = selectUsuario.value;
+                }
+                
+                const resp = await fetch("../php/load_todos_usuarios.php");
+                const dados = await resp.json();
+
+                if (dados.success) {
+                  // Limpar select
+                  selectUsuario.innerHTML = '<option value="">Selecione um usuário</option>';
+
+                  // Adicionar usuários ao select
+                  dados.usuarios.forEach(usuario => {
+                    const option = document.createElement("option");
+                    option.value = usuario.id;
+                    
+                    // Verificar se usuário está bloqueado
+                    if (usuario.tipo.startsWith('bloqueado_')) {
+                      const tipoOriginal = usuario.tipo.replace('bloqueado_', '');
+                      option.textContent = `${usuario.nome_completo} (${tipoOriginal} - BLOQUEADO)`;
+                      option.style.color = '#dc3545'; // Vermelho para bloqueados
+                      option.style.fontStyle = 'italic';
+                    } else {
+                      option.textContent = `${usuario.nome_completo} (${usuario.tipo})`;
+                    }
+                    
+                    option.setAttribute('data-nome', usuario.nome_completo);
+                    option.setAttribute('data-email', usuario.email);
+                    option.setAttribute('data-tipo', usuario.tipo);
+                    selectUsuario.appendChild(option);
+                  });
+                  
+                  // Restaurar seleção se necessário
+                  if (preservarSelecao && selecaoAtual) {
+                    for (let i = 0; i < selectUsuario.options.length; i++) {
+                      if (selectUsuario.options[i].value === selecaoAtual) {
+                        selectUsuario.selectedIndex = i;
+                        break;
+                      }
+                    }
+                  }
+                  
+                  // Atualizar botões após carregar usuários
+                  atualizarBotoesBloquear();
+                } else {
+                  console.error("Erro ao carregar usuários:", dados.message);
+                }
+              } catch (error) {
+                console.error("Erro na requisição:", error);
+              }
+            }
+
+            // Carregar dados do usuário logado
+            async function carregarUsuarioLogado() {
+              try {
+                const resp = await fetch("../php/load_cliente.php");
+                const dados = await resp.json();
+
+                if (dados.value) {
+                  const nomeCompleto = `${dados.pnome} ${dados.unome}`;
+                  document.getElementById("nomeUsuarioLogado").innerHTML = `${nomeCompleto} (Admin)`;
+                } else {
+                  document.getElementById("nomeUsuarioLogado").innerHTML = `Administrador`;
+                }
+              } catch (error) {
+                console.error("Erro ao carregar dados do usuário:", error);
+                document.getElementById("nomeUsuarioLogado").innerHTML = `Administrador`;
+              }
+            }
+
+            // Botões configurados na função configurarEventos()
+
+            async function verif() {
+              const resp = await fetch("../php/verificar.php");
+              const dados = await resp.json();
+
+              if (!dados.logado) {
+                alert("Você precisa estar logado!");
+                window.location.href = "index.html";
+              } else {
+                console.log("Usuário logado:", dados.login);
+                // Carregar dados após verificação
+                await carregarUsuarioLogado();
+                await carregarUsuarios();
+              }
+            }
+
+            // Função simplificada - ações diretas sem modals
+
+            // Função para mostrar alertas
+            function mostrarAlerta(mensagem, tipo = 'info') {
+              const alertaHtml = `
+        <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+          ${mensagem}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+              document.getElementById('mnsg').innerHTML = alertaHtml;
+
+              // Auto-remover após 5 segundos
+              setTimeout(() => {
+                const alerta = document.querySelector('#mnsg .alert');
+                if (alerta) {
+                  alerta.remove();
+                }
+              }, 5000);
+            }
+
+            // Função para excluir usuário diretamente
+            async function excluirUsuarioDirecto() {
+              const usuarioSelecionado = selectUsuario.options[selectUsuario.selectedIndex];
+
+              if (!usuarioSelecionado || !usuarioSelecionado.value) {
+                mostrarAlerta("Selecione um usuário para excluir.", "warning");
+                return;
+              }
+
+              const idUsuario = usuarioSelecionado.value;
+              const nomeUsuario = usuarioSelecionado.getAttribute('data-nome');
+
+              try {
+                const resposta = await fetch('../php/excluir_usuario.php', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({ id: idUsuario })
+                });
+
+                const resultado = await resposta.json();
+
+                if (resultado.success) {
+                  mostrarAlerta(`Usuário ${nomeUsuario} excluído com sucesso!`, "success");
+                  // Recarregar lista de usuários
+                  await carregarUsuarios();
+                } else {
+                  mostrarAlerta(`Erro: ${resultado.message}`, "danger");
+                }
+              } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta("Erro na comunicação com o servidor", "danger");
+              }
+            }
+
+
+
+            // Função para bloquear usuário (funciona como era antes)
+            async function bloquearUsuario(event) {
+              if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              
+              const usuarioSelecionado = selectUsuario.options[selectUsuario.selectedIndex];
+
+              if (!usuarioSelecionado || !usuarioSelecionado.value) {
+                mostrarAlerta("Selecione um usuário para bloquear.", "warning");
+                return;
+              }
+
+              const idUsuario = usuarioSelecionado.value;
+              const nomeUsuario = usuarioSelecionado.getAttribute('data-nome');
+
+              try {
+                const resposta = await fetch('../php/bloquear_usuario.php', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({
+                    id: idUsuario,
+                    acao: 'bloquear'
+                  })
+                });
+
+                const resultado = await resposta.json();
+
+                if (resultado.success) {
+                  mostrarAlerta(`Usuário ${nomeUsuario} bloqueado com sucesso!`, "success");
+                  
+                  // Recarregar lista preservando a seleção
+                  await carregarUsuarios(true);
+                } else {
+                  mostrarAlerta(`Erro: ${resultado.message}`, "danger");
+                }
+              } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta("Erro na comunicação com o servidor", "danger");
+              }
+            }
+
+            // Função para desbloquear usuário 
+            async function desbloquearUsuario(event) {
+              if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+              }
+              
+              const usuarioSelecionado = selectUsuario.options[selectUsuario.selectedIndex];
+
+              if (!usuarioSelecionado || !usuarioSelecionado.value) {
+                mostrarAlerta("Selecione um usuário para desbloquear.", "warning");
+                return;
+              }
+
+              const idUsuario = usuarioSelecionado.value;
+              const nomeUsuario = usuarioSelecionado.getAttribute('data-nome');
+
+              try {
+                const resposta = await fetch('../php/bloquear_usuario.php', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({
+                    id: idUsuario,
+                    acao: 'desbloquear'
+                  })
+                });
+
+                const resultado = await resposta.json();
+
+                if (resultado.success) {
+                  mostrarAlerta(`Usuário ${nomeUsuario} desbloqueado com sucesso!`, "success");
+                  
+                  // Recarregar lista preservando a seleção
+                  await carregarUsuarios(true);
+                } else {
+                  mostrarAlerta(`Erro: ${resultado.message}`, "danger");
+                }
+              } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta("Erro na comunicação com o servidor", "danger");
+              }
+            }
+
+
+
+            // Função para atualizar botões baseado no usuário selecionado
+            function atualizarBotoesBloquear() {
+              const usuarioSelecionado = selectUsuario.options[selectUsuario.selectedIndex];
+              const btnBloquear = document.getElementById("btnBloquear");
+              const btnDesbloquear = document.getElementById("btnDesbloquear");
+
+              if (usuarioSelecionado && usuarioSelecionado.value) {
+                const tipoUsuario = usuarioSelecionado.getAttribute('data-tipo');
+                
+                if (tipoUsuario.startsWith('bloqueado_')) {
+                  // Usuário bloqueado - mostrar apenas desbloquear
+                  btnBloquear.style.display = 'none';
+                  btnBloquear.disabled = true;
+                  btnDesbloquear.style.display = 'inline-block';
+                  btnDesbloquear.disabled = false;
+                } else {
+                  // Usuário normal - mostrar apenas bloquear
+                  btnBloquear.style.display = 'inline-block';
+                  btnBloquear.disabled = false;
+                  btnDesbloquear.style.display = 'none';
+                  btnDesbloquear.disabled = true;
+                }
+              } else {
+                // Nenhum usuário selecionado - mostrar ambos desabilitados
+                btnBloquear.style.display = 'inline-block';
+                btnBloquear.disabled = true;
+                btnDesbloquear.style.display = 'inline-block';
+                btnDesbloquear.disabled = true;
+              }
+            }
+
+            // Função para configurar eventos dos botões
+            async function mostrarU() {
+              const usuarioSelecionado = selectUsuario.options[selectUsuario.selectedIndex];
+              const tabela = document.querySelector("#tabelaUsuarios tbody");
+
+              if (!usuarioSelecionado || !usuarioSelecionado.value) {
+                mostrarAlerta("Selecione um usuário.", "warning");
+                return;
+              }
+
+              const idUsuario = usuarioSelecionado.value;
+
+              try {
+                const resposta = await fetch('../php/mostrarU_a.php', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({ id: idUsuario })
+                });
+
+
+                const resultado = await resposta.json();
+
+
+                tabela.innerHTML = "";
+
+                  const tr = document.createElement("tr");
+                  tr.innerHTML = `
+                <td>${resultado.pnome}</td>
+                <td>${resultado.unome}</td>
+                <td>${resultado.email}</td>
+                <td>${resultado.endereco}</td>
+                <td>${resultado.tel}</td>
+                <td>${resultado.cpf}</td>
+                <td>${resultado.senha}</td>
+                <td>${resultado.maior}</td>
+                <td>${resultado.tipo}</td>
+                
+            `;
+                  tabela.appendChild(tr);
+
+              } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta("Erro na comunicação com o servidor", "danger");
+              }
+            }
+            function configurarEventos() {
+              console.log("Configurando eventos dos botões..."); // Debug
+
+              const btnEditarUsuario = document.getElementById("btnEditarUsuario");
+              const btnVoltar = document.getElementById("btnVoltar");
+              const btnExcluir = document.getElementById("btnExcluir");
+              const btnBloquear = document.getElementById("btnBloquear");
+              const btnDesbloquear = document.getElementById("btnDesbloquear");
+              const Mostrar = document.getElementById("mostrar");
+
+              console.log("Botões encontrados:", { // Debug
+                btnEditarUsuario: !!btnEditarUsuario,
+                btnVoltar: !!btnVoltar,
+                btnExcluir: !!btnExcluir,
+                btnBloquear: !!btnBloquear,
+                btnDesbloquear: !!btnDesbloquear,
+                mostrar: !!Mostrar
+              });
+
+              if (btnEditarUsuario) {
+                btnEditarUsuario.onclick = () => {
+                  console.log("Botão editar clicado!"); // Debug
+
+                  const usuarioSelecionado = selectUsuario.options[selectUsuario.selectedIndex];
+                  console.log("Usuário selecionado:", usuarioSelecionado); // Debug
+
+                  if (usuarioSelecionado && usuarioSelecionado.value) {
+                    const idUsuario = usuarioSelecionado.value;
+                    const nomeUsuario = usuarioSelecionado.getAttribute('data-nome');
+
+                    console.log("ID:", idUsuario, "Nome:", nomeUsuario); // Debug
+
+                    const url = `editar_usuario.html?id=${idUsuario}&nome=${encodeURIComponent(nomeUsuario)}`;
+                    console.log("Redirecionando para:", url); // Debug
+
+                    window.location.href = url;
+                  } else {
+                    console.log("Nenhum usuário selecionado"); // Debug
+                    mostrarAlerta("Selecione um usuário para editar.", "warning");
+                  }
+                };
+              } else {
+                console.error("Botão btnEditarUsuario não encontrado!"); // Debug
+              }
+
+              if (btnVoltar) {
+                btnVoltar.onclick = () => {
+                  window.location.href = "index_red.html";
+                };
+              }
+
+              if (btnExcluir) {
+                btnExcluir.onclick = excluirUsuarioDirecto;
+              }
+
+              if (btnBloquear) {
+                btnBloquear.onclick = bloquearUsuario;
+              }
+              
+              if (btnDesbloquear) {
+                btnDesbloquear.onclick = desbloquearUsuario;
+              }
+              
+              if(Mostrar)
+              {
+                Mostrar.onclick = mostrarU;
+              }
+
+              // Evento para atualizar botões quando usuário é selecionado
+              selectUsuario.addEventListener('change', atualizarBotoesBloquear);
+            }
+              // Inicialização quando a página carrega
+              window.addEventListener('DOMContentLoaded', () => {
+                verif();
+                configurarEventos();
+                
+                // Garantir que ambos os botões sejam visíveis inicialmente
+                const btnBloquear = document.getElementById("btnBloquear");
+                const btnDesbloquear = document.getElementById("btnDesbloquear");
+                if (btnBloquear) btnBloquear.style.display = 'inline-block';
+                if (btnDesbloquear) btnDesbloquear.style.display = 'inline-block';
+              });
+
+          </script>
+
+          <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

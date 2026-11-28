@@ -1,0 +1,29 @@
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Configurações de IDEs
+.vscode/
+.idea/
+
+# Arquivos temporários
+*.tmp
+*.log
+*.bak
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos compactados
+*.zip
+*.rar
+*.7z
+
+# Dependências
+node_modules/
+vendor/
